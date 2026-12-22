@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ใบสมัครอบรม ความปลอดภัยในการติดตั้งระบบโซล่าเซลล์</title>
-<meta name="description" content="แบบฟอร์มสมัครอบรมหลักสูตรความปลอดภัยในการติดตั้งระบบโซล่าเซลล์ (Solar cell Installation Safety)">
+<title>ใบแจ้งความสนใจเข้ารับการฝึกอบรม การติดตั้งโซล่าเซลล์และการออกแบบระบบ</title>
+<meta name="description" content="แบบฟอร์มแจ้งความสนใจเข้ารับการฝึกอบรม การติดตั้งโซล่าเซลล์และการออกแบบระบบ (Solar cell Installation) และหลักสูตรอื่นที่เกี่ยวข้อง">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -89,7 +89,9 @@ body {
   margin: 0; font: 700 clamp(28px, 5.4vw, 42px)/1.25 var(--font-display);
   text-wrap: balance;
 }
+.hero h1 .course { display: block; margin-top: 8px; font-size: .64em; font-weight: 600; color: var(--sun); }
 .hero h1 .en { display: block; margin-top: 6px; font-size: .5em; font-weight: 600; letter-spacing: .01em; opacity: .9; }
+.hero h1 .course .en { margin-top: 2px; font-size: .78em; color: var(--on-cell); }
 .hero p { margin: 0; max-width: 58ch; color: color-mix(in srgb, var(--on-cell) 82%, transparent); }
 
 /* ---------- Form card ---------- */
@@ -212,8 +214,9 @@ button.submit[disabled] { opacity: .65; cursor: progress; }
 <header class="hero">
   <div class="wrap">
     <span class="badge">เปิดรับสมัคร</span>
-    <h1>ใบสมัครอบรม ความปลอดภัยในการติดตั้งระบบโซล่าเซลล์ <span class="en">(Solar cell Installation Safety)</span></h1>
-    <p>กรอกข้อมูลให้ครบใช้เวลาประมาณ 3 นาที เจ้าหน้าที่จะติดต่อกลับทางโทรศัพท์หรือ LINE เพื่อแจ้งรอบอบรม สถานที่ และค่าใช้จ่าย</p>
+    <h1>ใบแจ้งความสนใจเข้ารับการฝึกอบรม
+      <span class="course">การติดตั้งโซล่าเซลล์และการออกแบบระบบ <span class="en">(Solar cell Installation)</span></span></h1>
+    <p>กรอกข้อมูลใช้เวลาประมาณ 3 นาที เจ้าหน้าที่จะติดต่อกลับทางโทรศัพท์หรือ LINE เพื่อแจ้งรอบอบรม สถานที่ และค่าใช้จ่าย</p>
   </div>
 </header>
 
@@ -226,7 +229,7 @@ button.submit[disabled] { opacity: .65; cursor: progress; }
 
       <!-- 1 -->
       <fieldset>
-        <legend><span class="step">1</span><span class="legend-text">ข้อมูลผู้สมัคร<small>ใช้สำหรับติดต่อกลับและออกใบประกาศนียบัตร</small></span></legend>
+        <legend><span class="step">1</span><span class="legend-text">ข้อมูลผู้สนใจ<small>ใช้สำหรับติดต่อกลับและออกใบประกาศนียบัตร</small></span></legend>
 
         <div class="grid name">
           <div class="field">
@@ -272,9 +275,59 @@ button.submit[disabled] { opacity: .65; cursor: progress; }
 
       <!-- 2 -->
       <fieldset>
-        <legend><span class="step">2</span><span class="legend-text">ยืนยันการสมัคร</span></legend>
+        <legend><span class="step">2</span><span class="legend-text">ประสบการณ์และการทำงาน<small>ยังไม่มีประสบการณ์ก็แจ้งความสนใจได้</small></span></legend>
+
+        <div class="field" data-group="expHas">
+          <span class="label" id="expHasLabel">มีประสบการณ์เกี่ยวกับการติดตั้งหรือไม่<span class="req">*</span></span>
+          <div class="choices" role="radiogroup" aria-labelledby="expHasLabel">
+            <label class="chip"><input type="radio" name="expHas" value="มี" required aria-controls="expDetailBox"><span>มี</span></label>
+            <label class="chip"><input type="radio" name="expHas" value="ไม่มี"><span>ไม่มี</span></label>
+          </div>
+        </div>
+        <div class="field" id="expDetailBox" hidden>
+          <label class="label" for="expDetail">ระบุประสบการณ์<span class="req">*</span></label>
+          <input type="text" id="expDetail" name="expDetail" maxlength="300" placeholder="เช่น ติดตั้งบนหลังคาบ้าน 2 ปี">
+        </div>
+
+        <div class="field" data-group="workType">
+          <span class="label" id="workTypeLabel">ปัจจุบันทำงานที่<span class="req">*</span></span>
+          <div class="choices" role="radiogroup" aria-labelledby="workTypeLabel">
+            <label class="chip"><input type="radio" name="workType" value="บริษัท / หน่วยงาน" required aria-controls="workDetailBox"><span>บริษัท / หน่วยงาน</span></label>
+            <label class="chip"><input type="radio" name="workType" value="Freelance"><span>Freelance (รับงานอิสระ)</span></label>
+            <label class="chip"><input type="radio" name="workType" value="อื่น ๆ" aria-controls="workDetailBox"><span>อื่น ๆ</span></label>
+          </div>
+        </div>
+        <div class="field" id="workDetailBox" hidden>
+          <label class="label" for="workDetail"><span id="workDetailText">ชื่อบริษัท / หน่วยงาน</span><span class="req">*</span></label>
+          <input type="text" id="workDetail" name="workDetail" maxlength="150">
+        </div>
+      </fieldset>
+
+      <!-- 3 -->
+      <fieldset>
+        <legend><span class="step">3</span><span class="legend-text">หลักสูตรที่สนใจ<small>เลือกได้มากกว่า 1 หลักสูตร</small></span></legend>
+
+        <div class="field" data-group="course">
+          <span class="label" id="courseLabel">สนใจอบรมหลักสูตร<span class="req">*</span></span>
+          <div class="cards" role="group" aria-labelledby="courseLabel">
+            <label class="opt-card"><input type="checkbox" name="course" value="การติดตั้งโซล่าเซลล์และการออกแบบระบบ"><span class="oc"><span class="box"></span><span class="t">1. การติดตั้งโซล่าเซลล์และการออกแบบระบบ</span></span></label>
+            <label class="opt-card"><input type="checkbox" name="course" value="ทดสอบมาตรฐานฝีมือแรงงานสาขาโซล่าเซลล์"><span class="oc"><span class="box"></span><span class="t">2. ทดสอบมาตรฐานฝีมือแรงงานสาขาโซล่าเซลล์</span></span></label>
+            <label class="opt-card"><input type="checkbox" name="course" value="การอบรมการทำงานที่สูง โซล่าเซลล์"><span class="oc"><span class="box"></span><span class="t">3. การอบรมการทำงานที่สูง โซล่าเซลล์</span></span></label>
+            <label class="opt-card"><input type="checkbox" name="course" value="การบำรุงรักษาและซ่อมเครื่องยนต์ไฟฟ้า EV"><span class="oc"><span class="box"></span><span class="t">4. การบำรุงรักษาและซ่อมเครื่องยนต์ไฟฟ้า EV</span></span></label>
+            <label class="opt-card"><input type="checkbox" name="course" value="อื่น ๆ" aria-controls="courseOtherBox"><span class="oc"><span class="box"></span><span class="t">5. อื่น ๆ (ระบุ)</span></span></label>
+          </div>
+        </div>
+        <div class="field" id="courseOtherBox" hidden>
+          <label class="label" for="courseOther">ระบุหลักสูตรอื่นที่สนใจ<span class="req">*</span></label>
+          <input type="text" id="courseOther" name="courseOther" maxlength="200">
+        </div>
+      </fieldset>
+
+      <!-- 4 -->
+      <fieldset>
+        <legend><span class="step">4</span><span class="legend-text">ยืนยันข้อมูล</span></legend>
         <div class="policy">
-          ข้อมูลส่วนบุคคลของท่านจะใช้เพื่อพิจารณาการสมัคร ติดต่อแจ้งรายละเอียดการอบรม และออกใบประกาศนียบัตรเท่านั้น
+          ข้อมูลส่วนบุคคลของท่านจะใช้เพื่อติดต่อแจ้งรายละเอียดการอบรม จัดรอบอบรม และออกใบประกาศนียบัตรเท่านั้น
           จะไม่เปิดเผยแก่บุคคลภายนอกโดยไม่ได้รับความยินยอม ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)
           ท่านขอดู แก้ไข หรือลบข้อมูลได้โดยติดต่อผู้จัดอบรม
         </div>
@@ -283,23 +336,22 @@ button.submit[disabled] { opacity: .65; cursor: progress; }
             <span>ข้าพเจ้ายินยอมให้เก็บและใช้ข้อมูลข้างต้นตามวัตถุประสงค์ที่ระบุ และรับรองว่าข้อมูลเป็นความจริง<span class="req">*</span></span>
           </label>
         </div>
-        <input type="hidden" name="courses" value="ความปลอดภัยในการติดตั้งระบบโซล่าเซลล์ (Solar cell Installation Safety)">
         <div class="hp" aria-hidden="true"><label>เว็บไซต์ <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       </fieldset>
 
       <div class="actions">
         <div class="banner" id="banner" role="alert" hidden></div>
-        <button type="submit" class="submit" id="submitBtn">ส่งใบสมัคร</button>
+        <button type="submit" class="submit" id="submitBtn">ส่งข้อมูล</button>
         <div class="fine">ช่องที่มีเครื่องหมาย <span class="req">*</span> จำเป็นต้องกรอก</div>
       </div>
     </form>
 
     <section class="card done" id="done" hidden aria-live="polite">
       <div class="tick" aria-hidden="true"></div>
-      <h2>ส่งใบสมัครเรียบร้อย</h2>
-      <p id="doneMsg">เจ้าหน้าที่จะติดต่อกลับภายใน 3 วันทำการ กรุณาจดเลขที่ใบสมัครไว้สำหรับสอบถาม</p>
+      <h2>ส่งข้อมูลเรียบร้อย</h2>
+      <p id="doneMsg">เจ้าหน้าที่จะติดต่อกลับภายใน 3 วันทำการ กรุณาจดเลขที่อ้างอิงไว้สำหรับสอบถาม</p>
       <div class="appno" id="appNo">—</div>
-      <button type="button" class="again" id="again">สมัครให้อีกคน</button>
+      <button type="button" class="again" id="again">กรอกให้อีกคน</button>
     </section>
   </div>
 </main>
@@ -326,10 +378,54 @@ const MESSAGES = {
   age: 'กรอกอายุเป็นตัวเลข 15–80 ปี',
   phone: 'กรอกเบอร์โทร 9–10 หลัก ขึ้นต้นด้วย 0 เช่น 0812345678',
   email: 'รูปแบบอีเมลไม่ถูกต้อง เช่น name@gmail.com',
-  consent: 'กรุณายืนยันความยินยอมก่อนส่งใบสมัคร'
+  expHas: 'เลือกว่ามีประสบการณ์เกี่ยวกับการติดตั้งหรือไม่',
+  expDetail: 'ระบุประสบการณ์ เช่น ติดตั้งโซล่าเซลล์บนหลังคาบ้าน 2 ปี',
+  workType: 'เลือกที่ทำงานปัจจุบัน',
+  workDetail: 'ระบุชื่อบริษัท / หน่วยงาน',
+  course: 'เลือกหลักสูตรที่สนใจอย่างน้อย 1 หลักสูตร',
+  courseOther: 'ระบุหลักสูตรอื่นที่สนใจ',
+  consent: 'กรุณายืนยันความยินยอมก่อนส่งข้อมูล'
 };
 
 const cleanPhone = v => v.replace(/[\s\-().]/g, '');
+const radioValue = name => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+const checkedValues = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(e => e.value);
+
+// ช่อง "ระบุ" ที่โผล่เมื่อเลือกตัวเลือกที่ต้องการรายละเอียด
+const DETAIL = {
+  expDetail:   { box: 'expDetailBox',   needed: () => radioValue('expHas') === 'มี' },
+  workDetail:  { box: 'workDetailBox',  needed: () => ['บริษัท / หน่วยงาน', 'อื่น ๆ'].includes(radioValue('workType')) },
+  courseOther: { box: 'courseOtherBox', needed: () => checkedValues('course').includes('อื่น ๆ') },
+};
+function syncDetails() {
+  const other = radioValue('workType') === 'อื่น ๆ';
+  document.getElementById('workDetailText').textContent = other ? 'ระบุที่ทำงาน / อาชีพ' : 'ชื่อบริษัท / หน่วยงาน';
+  form.elements.workDetail.placeholder = other ? 'เช่น ธุรกิจส่วนตัว, นักศึกษา, ยังไม่ได้ทำงาน' : 'เช่น บริษัท โซล่าไทย จำกัด';
+  MESSAGES.workDetail = other ? 'ระบุที่ทำงานหรืออาชีพปัจจุบัน' : 'ระบุชื่อบริษัท / หน่วยงาน';
+  for (const [name, d] of Object.entries(DETAIL)) {
+    const box = document.getElementById(d.box);
+    const show = d.needed();
+    if (box.hidden === show) {
+      box.hidden = !show;
+      if (!show) setError(name, '');
+    }
+  }
+}
+
+// รวมคำตอบเป็นคอลัมน์ในชีต: experience = ประสบการณ์, occupation = ที่ทำงานปัจจุบัน, courses = หลักสูตรที่สนใจ
+function buildPayload() {
+  const data = new URLSearchParams();
+  const skip = ['expHas', 'expDetail', 'workType', 'workDetail', 'course', 'courseOther'];
+  for (const [k, v] of new FormData(form)) {
+    if (!skip.includes(k)) data.append(k, k === 'phone' ? cleanPhone(String(v)) : String(v).trim());
+  }
+  const val = name => form.elements[name].value.trim();
+  data.append('experience', radioValue('expHas') === 'มี' ? 'มี: ' + val('expDetail') : 'ไม่มี');
+  const work = radioValue('workType');
+  data.append('occupation', work === 'Freelance' ? 'Freelance (รับงานอิสระ)' : work + ': ' + val('workDetail'));
+  for (const c of checkedValues('course')) data.append('courses', c === 'อื่น ๆ' ? 'อื่น ๆ: ' + val('courseOther') : c);
+  return data;
+}
 
 function fieldBox(name) {
   const el = form.elements[name];
@@ -349,6 +445,7 @@ function check(name) {
   const els = form.elements[name];
   if (els instanceof RadioNodeList) return setError(name, [...els].some(e => e.checked) ? '' : MESSAGES[name]);
   if (name === 'consent') return setError(name, els.checked ? '' : MESSAGES.consent);
+  if (DETAIL[name] && !DETAIL[name].needed()) return setError(name, '');
   const v = els.value.trim();
   if (name === 'phone') return setError(name, /^0\d{8,9}$/.test(cleanPhone(v)) ? '' : MESSAGES.phone);
   if (name === 'email') return setError(name, !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : MESSAGES.email);
@@ -357,6 +454,10 @@ function check(name) {
 }
 const CHECKED = Object.keys(MESSAGES);
 
+form.addEventListener('change', e => { if (['expHas', 'workType', 'course'].includes(e.target.name)) syncDetails(); });
+// เบราว์เซอร์อาจเติมตัวเลือกเดิมให้เมื่อกดย้อนกลับ/รีเฟรช: เปิดช่อง "ระบุ" ให้ตรงกับที่ติ๊กไว้
+syncDetails();
+window.addEventListener('pageshow', syncDetails);
 form.addEventListener('change', e => { if (CHECKED.includes(e.target.name) && fieldBox(e.target.name).classList.contains('invalid')) check(e.target.name); });
 form.addEventListener('input', e => { if (CHECKED.includes(e.target.name) && fieldBox(e.target.name).classList.contains('invalid')) check(e.target.name); });
 form.addEventListener('focusout', e => { const n = e.target.name; if (n && CHECKED.includes(n) && e.target.type !== 'radio' && e.target.type !== 'checkbox' && e.target.value) check(n); });
@@ -376,8 +477,7 @@ form.addEventListener('submit', async e => {
     return;
   }
 
-  const data = new URLSearchParams();
-  for (const [k, v] of new FormData(form)) data.append(k, k === 'phone' ? cleanPhone(String(v)) : String(v).trim());
+  const data = buildPayload();
 
   btn.disabled = true; btn.textContent = 'กำลังส่ง…';
   try {
@@ -412,21 +512,22 @@ form.addEventListener('submit', async e => {
     }
     document.getElementById('appNo').textContent = id;
     document.getElementById('doneMsg').textContent = LIVE
-      ? 'เจ้าหน้าที่จะติดต่อกลับทางเบอร์ ' + cleanPhone(form.phone.value) + ' กรุณาจดเลขที่ใบสมัครไว้สำหรับสอบถาม'
+      ? 'เจ้าหน้าที่จะติดต่อกลับทางเบอร์ ' + cleanPhone(form.phone.value) + ' กรุณาจดเลขที่อ้างอิงไว้สำหรับสอบถาม'
       : 'โหมดทดลอง: ข้อมูลยังไม่ถูกบันทึก ตั้งค่า SCRIPT_URL เพื่อเชื่อมกับ Google Sheets';
     form.hidden = true;
     document.getElementById('done').hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (err) {
-    banner.textContent = 'ส่งใบสมัครไม่สำเร็จ ตรวจสอบสัญญาณอินเทอร์เน็ตแล้วกด "ส่งใบสมัคร" อีกครั้ง ข้อมูลที่กรอกไว้ยังอยู่ครบ';
+    banner.textContent = 'ส่งข้อมูลไม่สำเร็จ ตรวจสอบสัญญาณอินเทอร์เน็ตแล้วกด "ส่งข้อมูล" อีกครั้ง ข้อมูลที่กรอกไว้ยังอยู่ครบ';
     banner.hidden = false;
   } finally {
-    btn.disabled = false; btn.textContent = 'ส่งใบสมัคร';
+    btn.disabled = false; btn.textContent = 'ส่งข้อมูล';
   }
 });
 
 document.getElementById('again').addEventListener('click', () => {
   form.reset();
+  syncDetails();
   CHECKED.forEach(n => setError(n, ''));
   document.getElementById('done').hidden = true;
   form.hidden = false;
