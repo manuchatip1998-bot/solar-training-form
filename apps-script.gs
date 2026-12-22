@@ -21,8 +21,8 @@ const FIELDS = [
   ['email',       'อีเมล'],
   ['education',   'วุฒิการศึกษา'],
   ['major',       'สาขา'],
-  ['occupation',  'อาชีพ'],
-  ['experience',  'ประสบการณ์ไฟฟ้า'],
+  ['occupation',  'ที่ทำงานปัจจุบัน'],
+  ['experience',  'ประสบการณ์การติดตั้ง'],
   ['certificate', 'หนังสือรับรอง/มาตรฐานฝีมือ'],
   ['courses',     'หลักสูตรที่สนใจ'],
   ['schedule',    'ช่วงเวลาสะดวก'],
@@ -33,8 +33,10 @@ const FIELDS = [
   ['status',      'สถานะ (เจ้าหน้าที่กรอก)'],
 ];
 
-// คอลัมน์ จังหวัด / วุฒิการศึกษา / สาขา / อาชีพ / ประสบการณ์ / หนังสือรับรอง / ช่วงเวลา / เป้าหมาย / รู้จักจาก
-// ยังเก็บไว้ใน FIELDS เพื่อไม่ให้คอลัมน์ในชีตเดิมเลื่อน (หน้าเว็บเลิกถามแล้ว ใบสมัครใหม่ช่องเหล่านี้จะว่าง)
+// คอลัมน์ จังหวัด / วุฒิการศึกษา / สาขา / หนังสือรับรอง / ช่วงเวลา / เป้าหมาย / รู้จักจาก / หมายเหตุ
+// ยังเก็บไว้ใน FIELDS เพื่อไม่ให้คอลัมน์ในชีตเดิมเลื่อน (หน้าเว็บเลิกถามแล้ว ข้อมูลใหม่ช่องเหล่านี้จะว่าง)
+// occupation (ที่ทำงานปัจจุบัน) และ experience (ประสบการณ์การติดตั้ง) หน้าเว็บกลับมาถามแล้ว ใช้คอลัมน์เดิม
+// ถ้าชีตมีหัวคอลัมน์เก่า "อาชีพ" / "ประสบการณ์ไฟฟ้า" อยู่แล้ว แก้ชื่อหัวคอลัมน์ในชีตเองได้ ข้อมูลไม่เลื่อน
 const REQUIRED = ['prefix', 'firstName', 'lastName', 'age', 'phone', 'courses', 'consent'];
 
 // เปิด URL ของเว็บแอป (/exec) = แสดงหน้าฟอร์มจากไฟล์ index.html ในโปรเจกต์นี้
@@ -42,7 +44,7 @@ const REQUIRED = ['prefix', 'firstName', 'lastName', 'age', 'phone', 'courses', 
 function doGet(e) {
   if (e && e.parameter && e.parameter.ping) return json_({ ok: true, message: 'ระบบรับใบสมัครทำงานปกติ' });
   return HtmlService.createHtmlOutputFromFile('index')
-    .setTitle('ใบสมัครอบรมช่างโซลาร์เซลล์')
+    .setTitle('ใบแจ้งความสนใจเข้ารับการฝึกอบรม')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
 }
 
@@ -85,7 +87,7 @@ function saveApplication_(p) {
 
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail(NOTIFY_EMAIL,
-        'ผู้สมัครอบรมโซลาร์ใหม่: ' + get('firstName') + ' ' + get('lastName') + ' (' + id + ')',
+        'ผู้แจ้งความสนใจอบรมใหม่: ' + get('firstName') + ' ' + get('lastName') + ' (' + id + ')',
         FIELDS.slice(2, -1).map(([k, label]) => label + ': ' + (get(k) || '-')).join('\n') +
         '\n\nเปิดชีต: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
     }
